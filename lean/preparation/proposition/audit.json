@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "j≥2 保证末项索引存在，固定最大值的蕴含式有实际约束。自变量可以等于一，不能等于零。",
+      "clause": "positive-distinct-arguments",
+      "conclusion": "末项固定为 m，因此严格递增向量的最大自变量正是 m。将源文向量重新编号即可往返于两种表示。",
+      "definitions": "Fin j 按从零开始的索引排列 j 项。StrictMono 确保所有自变量按索引严格递增且互异，i.val+1=j 刻画最后一个索引。",
+      "dependencies": "只使用 Fin j 的顺序、自然数次序及固定 Lean 文件的 hasRep 定义。端点下界由 needsExactly 接续。",
+      "hypotheses": "第 6 至 11 行要求 j≥2 和每项至少为一。第 14 行在计入端点类时要求 m≥2，对应原文端点定义域。",
+      "nonvacuity": "长度和递增关系对存在的向量施加真实条件。若 m<j，则没有 j 个互异正整数能以 m 为最大值。",
+      "quantifiers": "对端点 m 和长度 j，表示要求存在一个定义在全部 j 个索引上的向量。正性及末项谓词在各自适用的索引上全称量化。",
+      "scope_and_credit": "对应尤金第 1 节首段定义和冻结稿第 13 行。原刊第 341 页用含最大元的有限子集表达互异性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "虽然自然数见证的定义域含零，乘积严格为正使零无法成为见证。允许 1! 意味着允许因子值为一。",
+      "clause": "integer-square",
+      "conclusion": "自然数中的平方等式嵌入整数后仍成立，反向用整数平方根的绝对值恢复同一等式。",
+      "definitions": "Finset.univ 对 Fin j 的每个索引恰取一次，Nat.factorial 在对应自变量上求阶乘，y^2 表示整数意义的完全平方。",
+      "dependencies": "有限索引乘法和阶乘是本条的直接依赖。整数与自然数的平方关系只用绝对值和自然数嵌入整数。",
+      "hypotheses": "各自变量至少为一，阶乘乘积因此严格为正。源文的整数平方根允许符号，取绝对值即可得到非负见证。",
+      "nonvacuity": "平方要求实际筛选向量。自变量 1、2 给出乘积 2，自变量 3、4 给出乘积 144。",
+      "quantifiers": "每个满足表示条件的向量需要存在一个自然数 y，同一个 y 的平方等于全部 j 项阶乘的乘积。",
+      "scope_and_credit": "对应尤金第 1 节首段的平方条件和冻结稿第 35 行。该等式只给表示条件，最少项数另由类谓词刻画。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无表示时原文记 F(m)=∞，Lean 的 hasRep m k 无法成立，所以对每个有限的 k 都不计入。",
+      "clause": "minimum-length",
+      "conclusion": "筛出的端点恰是最少长度为四的类。对四项可达但已有更短表示的端点，否定短表示的条件使它被排除。",
+      "definitions": "有限最小长度 F(m)=k 当且仅当 k 项可达且每个合格短长度均不可达。needsExactly 直接采用这个等价式。",
+      "dependencies": "本条依据 hasRep 的同一表示定义及自然数最小元性质。构造最小值的等价式无需在 Lean 中引入无穷值。",
+      "hypotheses": "类谓词要求 m≥2，所有可行长度均至少为二。四项时须同时排除二项和三项，允许端点也具有更长表示。",
+      "nonvacuity": "端点 4 有 4!·3!=12² 的二项表示，归入二项类。推论 1.3 的下界表明四项类有大量端点。",
+      "quantifiers": "存在长度 k 的表示，并对每个满足 2≤j<k 的自然数 j 排除 j 项表示。在本题 k 固定为四。",
+      "scope_and_credit": "对应尤金第 1 节首段、冻结稿第 13 行和 Lean 第 13 至 15 行。原刊第 341 页以相邻至多类的差集给出最少项类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时区间为空。n=1 时端点一被 m≥2 排除。对于非整数截点，分子保持为其向下取整处的计数。",
+      "clause": "inclusive-prefix",
+      "conclusion": "整数截点处 count k n 恰为 D_k(n)。计数包含截点本身，当且仅当截点属于对应的最少项数类。",
+      "definitions": "Finset.Icc 1 n 是两端都含的有限区间。filter 后的 card 对端点计数，同一端点的不同表示不增加计数。",
+      "dependencies": "依赖自然数的闭区间、已定义的类谓词及有限集基数。连接到实数截点时只用整数区间与取整的等价关系。",
+      "hypotheses": "对实数截点 X≥1，整数 m≤X 等价于 m≤⌊X⌋，因此固定稿的计数等于 count k ⌊X⌋。",
+      "nonvacuity": "每个合格端点贡献一，且计数介于零和前缀长度 n 之间。该上界也控制实数分母与整数分母的误差。",
+      "quantifiers": "对每个截点 n，过滤所有满足 1≤m≤n 的自然数，取满足同一个最少项数谓词的端点个数。",
+      "scope_and_credit": "对应尤金第 1 节首段、冻结稿第 35 行、Lean 第 16 至 17 行及原刊第 338 页的闭前缀约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 处的除法取值对 atTop 无影响，实数截点的论证从 X≥1 起。整数截点时两种比例完全相同。",
+      "clause": "four-factor-density-limit",
+      "conclusion": "从候选实数截点极限可限制到整数。反向两种比例之差为 D₄(n)(X−n)/(nX)≤1/X，故同样收敛到 L。",
+      "definitions": "count 4 n 是最少四项端点数。分子与截点 n 均转换为实数后相除，atTop 和 nhds L 表达通常的收敛。",
+      "dependencies": "依赖已有的前缀计数、实数除法、滤子极限和取整误差估计。证明往返等价不依赖四项类实际是否收敛。",
+      "hypotheses": "没有额外的素因子或平方自由条件。实数截点 X≥1 时取 n=⌊X⌋≥1，D₄(X)=D₄(n) 且 D₄(n)≤n。",
+      "nonvacuity": "线性双边界给出比例的有界性与正下界。收敛还要求所有充分大截点的比例趋向同一个实数。",
+      "quantifiers": "存在一个实数 L，使任意正误差要求均在所有足够大的自然数截点处满足。这是对整个序列的单个极限断言。",
+      "scope_and_credit": "对应尤金问题 8.1 第一句中的 k=4、冻结稿第 5 和 31 行及 Lean 第 18 至 20 行。推论 1.3 和第 8 节首段提供增长阶与下密度背景。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fbe10a45b254c13481c1b1e58cd2ab8b1b3c9ee8645066b2a5c062520da24d6a",
+  "repository": "lean4human/L4H-20261215-004230-2438-YudinMinimumFourFactorialsNaturalDensityExists",
+  "reviewer_operation": "site-review-1L1zi8Tn2P_1k_TAwhE2081G_HIgLEUsAxow_qlo8cc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "尤金 arXiv:2610.01899v1 第 1 节首段给出表示、最小项数和计数，第 8 节问题 8.1 第一句逐个询问 k=4、5、6 的极限。固定稿明确选四项。Lean 逐项保留正整数、互异性、最大端点、整数平方、最少四项、闭前缀计数和实数归一化。实数截点与自然数截点有相同的收敛判定，因分子在相邻整数间不变，归一化差距至多 1/X。证明目标给出该子问存在，证明其否定给出该子问不存在。后续求表达式属于问题 8.1 第二句。",
+  "source_digest": "fab65cd3e1d36cb0b73326edd0f6b7703c04f9570d5d3ee1e5695f2746a6537d",
+  "target_id": "proposition"
+}
