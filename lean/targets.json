@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "540f860afa7e9038b45e86f0cbfc67e90ee26ad46c8faa737589df6b46b34835",
-      "source": {
-        "revision": "e64d0f1af8510c48cb8ddf668a206e0ec89a380d",
-        "path": "README.md",
-        "sha256": "fab65cd3e1d36cb0b73326edd0f6b7703c04f9570d5d3ee1e5695f2746a6537d",
-        "authors": [
-          "Fedir Yudin"
-        ],
-        "locator": "Question 8.1, first sentence, the case of four factors.",
-        "prior_credit": "Erdős and Graham established a linear lower bound. Yudin gives the lower-density bound one minus six over pi squared and relates the natural density to that of the squarefree endpoints in the same class."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real number $L$ such that $\\lim_{X\\to+\\infty} D_{4}(X)/X=L$?",
@@ -35,7 +23,43 @@
           "title": "尤金关于恰需四个阶乘的端点是否有自然密度的问题",
           "value": "极限存在意味着恰需四个阶乘的端点所占比例收敛。已知下界来自非平方自由端点，因此该比例能否收敛取决于同一类中平方自由端点的比例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "长度零和一被排除，自变量一被允许，自变量零被排除。端点一不计，端点 n 符合谓词时计入前缀。Lean 在 n=0 的取值位于任意正截点之前，对 atTop 极限无影响。",
+        "correspondence": {
+          "conclusion": "存在一个实数 L，使以全前缀长度为分母的四项类比例沿截点趋于正无穷时收敛到 L。",
+          "correspondence": "从实数截点限制到整数即得 Lean 中的序列。反过来取 n=⌊X⌋，分子保持不变，因计数至多为 n，两种归一化之差至多为 1/X。两种极限存在性等价且极限值相同。",
+          "definitions": "第 1 节首段 #S1.p1 定义允许的平方阶乘积表示、最小长度 F、端点类及闭区间前缀计数。Lean 用 hasRep、needsExactly 和 count 编码这三步。",
+          "hypotheses": "端点是至少为二的整数，每个自变量为正整数、严格递增，末项等于端点。表示长度至少为二，阶乘积是整数的平方。",
+          "reviewer": "site-review-1L1zi8Tn2P_1k_TAwhE2081G_HIgLEUsAxow_qlo8cc",
+          "scope": "第一句按项数分别询问三个可独立判定的极限。本题选取四项。五项、六项及第二句所问的欧拉积或收敛级数表达式各有独立范围。",
+          "source_statement": "Fedir Yudin，arXiv:2610.01899v1（2026-10-01），第 8 节 Question 8.1（#S8.Thmtheorem1.p1.1）第一句：“Do the limits \\(\\lim_{X\\to\\infty}D_{k}(X)/X\\) exist for \\(k=4,5,6\\)?” 本题取其中 \\(k=4\\) 的独立存在性子问。"
+        },
+        "dependencies": "冻结文件第 1 行引入 Mathlib，使用 Nat.factorial、Fin、StrictMono、有限集区间与乘积、实数及滤子极限。等价性核对只需离散表示和取整估计。形式验证留给正式流程。",
+        "domains": "正整数自变量和至少为二的整数端点均可无损置于 ℕ。整数平方的见证可以用绝对值变为 ℕ，截点之比和极限值均在 ℝ 中。",
+        "evidence": {
+          "audit_sha256": "301fe29e7c82a0a10579f5a275b02e07e2dcd636e27f73e3e6031fe44cca4d4d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fbe10a45b254c13481c1b1e58cd2ab8b1b3c9ee8645066b2a5c062520da24d6a"
+        },
+        "nonvacuity": "推论 1.3 给出四项类的正线性下界。四项类还排除最小长度为二或三的端点，例如 4!·3!=12²，端点 4 属二项类。目标要求全序列收敛。",
+        "preparer": "site-publication-e64d0f1af8510c48cb8ddf668a206e0ec89a380d",
+        "reviewer": "site-review-1L1zi8Tn2P_1k_TAwhE2081G_HIgLEUsAxow_qlo8cc",
+        "source_sha256": "fab65cd3e1d36cb0b73326edd0f6b7703c04f9570d5d3ee1e5695f2746a6537d",
+        "target_digest": "540f860afa7e9038b45e86f0cbfc67e90ee26ad46c8faa737589df6b46b34835"
+      },
+      "source": {
+        "authors": [
+          "Fedir Yudin"
+        ],
+        "locator": "Question 8.1, first sentence, the case of four factors.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham established a linear lower bound. Yudin gives the lower-density bound one minus six over pi squared and relates the natural density to that of the squarefree endpoints in the same class.",
+        "revision": "e64d0f1af8510c48cb8ddf668a206e0ec89a380d",
+        "sha256": "fab65cd3e1d36cb0b73326edd0f6b7703c04f9570d5d3ee1e5695f2746a6537d"
+      },
+      "state": "ready",
+      "target_digest": "540f860afa7e9038b45e86f0cbfc67e90ee26ad46c8faa737589df6b46b34835"
     }
   }
 }
